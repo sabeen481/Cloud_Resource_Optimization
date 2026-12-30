@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Monitoring - CloudOptimize</title><link rel="stylesheet" href="/static/css/monitoring.css"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head>
+<body>
+<div class="topbar"><h1>☁️ CloudOptimize</h1><nav><a href="/dashboard">Dashboard</a><a href="/resource">Resources</a><a href="/monitoring" class="active">Monitoring</a><a href="/optimization">Optimization</a><a href="/costs">Costs</a><a href="/alerts">Alerts</a><a href="/reports">Reports</a><a href="/logout">Logout</a></nav></div>
+<div class="main"><h2>System Monitoring <span class="live">● LIVE</span></h2><p class="sub">Live performance of your cloud resources.</p>
+<div class="cards"><div class="card"><p>CPU Usage</p><h3>58%</h3><span class="green">● Healthy</span></div><div class="card"><p>RAM Usage</p><h3>72%</h3><span class="orange">● Warning</span></div><div class="card"><p>Storage</p><h3>45%</h3><span class="green">● Healthy</span></div><div class="card"><p>Network</p><h3>120 Mbps</h3><span class="green">● Stable</span></div></div>
+<div class="charts"><div class="box"><h3>CPU Usage - Last 6 Hours</h3><canvas id="cpuChart"></canvas></div><div class="box"><h3>RAM & Storage</h3><canvas id="ramChart"></canvas></div></div>
+<div class="box"><h3>Alerts</h3><table><tr><th>Resource</th><th>Issue</th><th>Level</th><th>Time</th><th>Action</th></tr><tr><td>Web Server 01</td><td>High CPU - 85%</td><td><span class="badge red-bg">High</span></td><td>10 min ago</td><td><button class="btn-small" onclick="checkAlert('Web Server 01')">Check</button></td></tr><tr><td>DB Server</td><td>RAM 72%</td><td><span class="badge yellow-bg">Medium</span></td><td>30 min ago</td><td><button class="btn-small" onclick="checkAlert('DB Server')">Check</button></td></tr></table></div></div>
+<script src="/static/js/monitoring.js"></script>
+</body>
+</html>

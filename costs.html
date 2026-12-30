@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Costs - CloudOptimize</title><link rel="stylesheet" href="/static/css/costs.css"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head>
+<body>
+<div class="topbar"><h1>☁️ CloudOptimize</h1><nav><a href="/dashboard">Dashboard</a><a href="/resource">Resources</a><a href="/monitoring">Monitoring</a><a href="/optimization">Optimization</a><a href="/costs" class="active">Costs</a><a href="/alerts">Alerts</a><a href="/reports">Reports</a><a href="/logout">Logout</a></nav></div>
+<div class="main"><h2>Cost Analysis</h2><p class="sub">Where is your money going?</p>
+<div class="cards"><div class="card"><p>This Month</p><h3>$1,240</h3><span class="green">↓ 12% less</span></div><div class="card"><p>Last Month</p><h3>$1,410</h3><span>Normal</span></div><div class="card"><p>Predicted Next Month</p><h3>$1,080</h3><span class="green">You will save $160</span></div><div class="card"><p>Total Saved</p><h3>$520</h3><span class="green">Great job!</span></div></div>
+<div class="charts"><div class="box"><h3>Monthly Cost Trend</h3><canvas id="costChart"></canvas></div><div class="box"><h3>Cost by Service</h3><canvas id="serviceChart"></canvas></div></div>
+<div class="box"><h3>Cost Breakdown</h3><table><tr><th>Service</th><th>Resources</th><th>Cost</th><th>Status</th><th>Action</th></tr><tr><td>🖥️ Compute</td><td>8</td><td>$680</td><td><span class="badge red-bg">High</span></td><td><button class="btn-small" onclick="viewCost('Compute')">View</button></td></tr><tr><td>💾 Storage</td><td>5</td><td>$320</td><td><span class="badge yellow-bg">Medium</span></td><td><button class="btn-small" onclick="viewCost('Storage')">View</button></td></tr><tr><td>🌐 Network</td><td>3</td><td>$140</td><td><span class="badge green-bg">Low</span></td><td><button class="btn-small" onclick="viewCost('Network')">View</button></td></tr><tr><td>🗄️ Database</td><td>2</td><td>$100</td><td><span class="badge green-bg">Low</span></td><td><button class="btn-small" onclick="viewCost('Database')">View</button></td></tr></table></div></div>
+<script src="/static/js/costs.js"></script>
+</body>
+</html>

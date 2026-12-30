@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Testing - CloudOptimize</title><link rel="stylesheet" href="/static/css/testing.css"></head>
+<body>
+<div class="topbar"><h1>☁️ CloudOptimize</h1><nav><a href="/dashboard">Dashboard</a><a href="/resource">Resources</a><a href="/monitoring">Monitoring</a><a href="/optimization">Optimization</a><a href="/costs">Costs</a><a href="/alerts">Alerts</a><a href="/reports">Reports</a><a href="/testing" class="active">Testing</a><a href="/logout">Logout</a></nav></div>
+<div class="main">
+<h2>Day 9 - System Testing</h2>
+<p class="sub">Check all pages, forms and buttons. Green means Pass, Red means Fail.</p>
+
+<div class="box">
+<h3>1. Page Testing</h3>
+<p class="note">Click on each button to test if page opens.</p>
+<div class="test-grid">
+<button onclick="testPage('/dashboard', 'dashboardResult')">Test Dashboard</button><span id="dashboardResult">Not Tested</span>
+<button onclick="testPage('/resource', 'resourceResult')">Test Resource</button><span id="resourceResult">Not Tested</span>
+<button onclick="testPage('/monitoring', 'monitoringResult')">Test Monitoring</button><span id="monitoringResult">Not Tested</span>
+<button onclick="testPage('/optimization', 'optimizationResult')">Test Optimization</button><span id="optimizationResult">Not Tested</span>
+<button onclick="testPage('/costs', 'costsResult')">Test Costs</button><span id="costsResult">Not Tested</span>
+<button onclick="testPage('/alerts', 'alertsResult')">Test Alerts</button><span id="alertsResult">Not Tested</span>
+<button onclick="testPage('/reports', 'reportsResult')">Test Reports</button><span id="reportsResult">Not Tested</span>
+<button onclick="testPage('/', 'loginResult')">Test Login</button><span id="loginResult">Not Tested</span>
+</div>
+</div>
+
+<div class="box">
+<h3>2. Form Testing</h3>
+<label>Test Username</label>
+<input type="text" id="testUser" placeholder="Enter username to test">
+<label>Test Password</label>
+<input type="password" id="testPass" placeholder="Enter password to test">
+<button class="btn-save" onclick="testForm()">Test Form Validation</button>
+<p id="formResult">Result will show here.</p>
+</div>
+
+<div class="box">
+<h3>3. Button Testing</h3>
+<button class="btn-blue" onclick="testButton('Add Button')">Test Add Button</button>
+<button class="btn-blue" onclick="testButton('View Button')">Test View Button</button>
+<button class="btn-blue" onclick="testButton('Edit Button')">Test Edit Button</button>
+<button class="btn-blue" onclick="testButton('Delete Button')">Test Delete Button</button>
+<p id="buttonResult">Click any button to test.</p>
+</div>
+
+<div class="box">
+<h3>4. Final Result</h3>
+<p id="finalResult">Testing Not Completed Yet.</p>
+<button class="btn-green" onclick="showFinalResult()">Show Final Report</button>
+</div>
+
+</div>
+<script src="/static/js/testing.js"></script>
+</body>
+</html>

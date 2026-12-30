@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resources | Campus Resource Finder</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/resources.css') }}">
+<style>
+  .grid{display:grid !important; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px;}
+  .card{display:block !important; opacity:1 !important; visibility:visible !important; transform:none !important;}
+</style>
+</head>
+<body>
+
+<div class="bg-circle circle1"></div>
+<div class="bg-circle circle2"></div>
+
+<header class="navbar">
+  <div class="logo">🎓 Campus<span>Finder</span></div>
+  <nav>
+    <a href="/dashboard">Home</a>
+    <a href="/resource" class="active">Resources</a>
+    <a href="/add">Add Resource</a>
+    <a href="/login" class="login-btn">Login</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Find Campus Resources</h1>
+  <p>Labs, classrooms, equipment & study spaces, everything together in one place</p>
+
+  <form class="search-box" onsubmit="return false;">
+    <input type="text" id="searchInput" placeholder="🔍 Search resource...">
+    <select id="categorySelect">
+      <option value="">All Categories</option>
+      <option value="lab">Lab</option>
+      <option value="study space">Study Space</option>
+      <option value="equipment">Equipment</option>
+    </select>
+    <select id="statusSelect">
+      <option value="">All Status</option>
+      <option value="available">Available</option>
+      <option value="booked">Booked</option>
+    </select>
+    <button type="button" id="searchBtn">Search</button>
+  </form>
+</section>
+
+<main class="container">
+  <div class="heading">
+    <h2>Available Resources</h2>
+    <span id="count">{{ resources|length }} Found</span>
+  </div>
+
+  <div class="grid" id="grid">
+    {% for r in resources %}
+    <div class="card" data-name="{{ r.name|lower }}" data-category="{{ r.category|lower }}" data-status="{{ r.status|lower }}">
+      <div class="card-top">
+        <span class="badge">{{ r.category }}</span>
+        <span class="status {{ r.status|lower }}">● {{ r.status }}</span>
+      </div>
+      <h3>{{ r.name }}</h3>
+      <p class="desc">{{ r.description }}</p>
+      <div class="info">
+        <p>📍 {{ r.location }}</p>
+        <p>👥 Capacity: {{ r.capacity }}</p>
+      </div>
+      <button class="book-btn" onclick="alert('Booking Successful! {{ r.name }} has been booked for you.')">Book Now →</button>
+    </div>
+    {% endfor %}
+  </div>
+
+  <p id="emptyMsg" class="empty" style="display:none;">😕 No resources found</p>
+</main>
+
+<footer>© 2026 Campus Resource Finder • QUEST Nawabshah</footer>
+
+<script>
+function filterResources() {
+  var search = document.getElementById('searchInput').value.toLowerCase().trim();
+  var category = document.getElementById('categorySelect').value;
+  var status = document.getElementById('statusSelect').value;
+  var cards = document.querySelectorAll('.card');
+  var found = 0;
+
+  cards.forEach(function(card) {
+    var name = card.getAttribute('data-name');
+    var cat = card.getAttribute('data-category');
+    var stat = card.getAttribute('data-status');
+
+    var matchSearch = name.includes(search);
+    var matchCategory = category === '' || cat === category;
+    var matchStatus = status === '' || stat === status;
+
+    if (matchSearch && matchCategory && matchStatus) {
+      card.style.display = 'block';
+      found++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  document.getElementById('count').innerText = found + ' Found';
+  document.getElementById('emptyMsg').style.display = found === 0 ? 'block' : 'none';
+}
+
+document.getElementById('searchBtn').addEventListener('click', filterResources);
+document.getElementById('searchInput').addEventListener('input', filterResources);
+document.getElementById('categorySelect').addEventListener('change', filterResources);
+document.getElementById('statusSelect').addEventListener('change', filterResources);
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Dashboard - CloudOptimize</title><link rel="stylesheet" href="/static/css/dashboard.css"></head>
+<body>
+<div class="topbar"><h1>☁️ CloudOptimize</h1><nav><a href="/dashboard" class="active">Dashboard</a><a href="/resource">Resources</a><a href="/monitoring">Monitoring</a><a href="/optimization">Optimization</a><a href="/costs">Costs</a><a href="/alerts">Alerts</a><a href="/reports">Reports</a><a href="/logout">Logout</a></nav></div>
+<div class="main">
+<h2>Welcome Back, {{ username }} 👋</h2>
+<p class="sub">Here is what is happening in your cloud today. <span id="liveDot">● LIVE</span></p>
+<div class="cards">
+<div class="card"><p>Total Resources</p><h3>12</h3><span class="green">↑ 2 new this week</span></div>
+<div class="card"><p>Avg CPU Usage</p><h3 id="cpuCard">58%</h3><span class="green" id="cpuStatus">Healthy</span></div>
+<div class="card"><p>Monthly Cost</p><h3>$1,240</h3><span class="green">↓ Saved $180</span></div>
+<div class="card"><p>Active Alerts</p><h3>3</h3><span class="red">1 High CPU Alert</span></div>
+</div>
+<div class="bottom">
+<div class="box"><h3>Recent Resources <span class="live-tag">LIVE</span></h3><table><tr><th>Name</th><th>Status</th><th>CPU</th><th>Action</th></tr><tr><td>Web Server 01</td><td><span class="badge blue-bg">In-Use</span></td><td id="cpu1">65%</td><td><button class="btn-small" onclick="viewDash('Web Server 01')">View</button></td></tr><tr><td>DB Server</td><td><span class="badge green-bg">Available</span></td><td id="cpu2">25%</td><td><button class="btn-small" onclick="viewDash('DB Server')">View</button></td></tr><tr><td>Storage Node</td><td><span class="badge yellow-bg">Maintenance</span></td><td id="cpu3">10%</td><td><button class="btn-small" onclick="viewDash('Storage Node')">View</button></td></tr></table></div>
+<div class="box"><h3>Quick Actions</h3><a href="/resource" class="action">+ Add New Resource</a><a href="/monitoring" class="action">📊 View Monitoring</a><a href="/optimization" class="action">💡 View Recommendations</a><a href="/costs" class="action">💰 View Cost Analysis</a><a href="/alerts" class="action">🔔 View Alerts</a></div>
+</div>
+</div>
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>

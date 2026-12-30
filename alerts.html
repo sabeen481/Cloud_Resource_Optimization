@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Alerts - CloudOptimize</title><link rel="stylesheet" href="/static/css/alerts.css"></head>
+<body>
+<div class="topbar"><h1>☁️ CloudOptimize</h1><nav><a href="/dashboard">Dashboard</a><a href="/resource">Resources</a><a href="/monitoring">Monitoring</a><a href="/optimization">Optimization</a><a href="/costs">Costs</a><a href="/alerts" class="active">Alerts</a><a href="/reports">Reports</a><a href="/logout">Logout</a></nav></div>
+<div class="main"><h2>Alerts & Notifications <span class="live">● LIVE</span></h2><p class="sub">High CPU, Low Utilization and Storage Warnings.</p>
+<div class="cards"><div class="card red-card"><p>High CPU Alerts</p><h3>2</h3><span>Needs Attention</span></div><div class="card yellow-card"><p>Low Utilization</p><h3>4</h3><span>Idle Resources</span></div><div class="card blue-card"><p>Storage Warnings</p><h3>1</h3><span>Almost Full</span></div></div>
+<div class="box"><h3>All Alerts</h3><table id="alertTable"><tr><th>Resource</th><th>Type</th><th>Message</th><th>Status</th><th>Action</th></tr>
+<tr><td>Web Server 01</td><td><span class="badge red-bg">High CPU</span></td><td>CPU is 85% - Overloaded</td><td class="status">Active</td><td><button class="btn-resolve" onclick="resolveAlert(this)">Resolve</button></td></tr>
+<tr><td>Test Server 02</td><td><span class="badge yellow-bg">Low Utilization</span></td><td>CPU is 2% - Idle for 7 days</td><td class="status">Active</td><td><button class="btn-resolve" onclick="resolveAlert(this)">Resolve</button></td></tr>
+<tr><td>Backup Storage</td><td><span class="badge blue-bg">Storage Warning</span></td><td>Storage is 92% full</td><td class="status">Active</td><td><button class="btn-resolve" onclick="resolveAlert(this)">Resolve</button></td></tr>
+</table></div>
+</div>
+<script src="/static/js/alerts.js"></script>
+</body>
+</html>

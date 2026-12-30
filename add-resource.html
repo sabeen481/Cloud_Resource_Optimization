@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add Resource - CampusConnect</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .form-card{background:#fff;border-radius:12px;padding:24px;max-width:650px;margin:20px auto;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  .form-card label{display:block;margin:14px 0 6px;font-weight:600}
+  .form-card input,.form-card select,.form-card textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+  .form-card button{margin-top:20px;background:#6c5ce7;color:#fff;border:none;padding:12px 22px;border-radius:8px;cursor:pointer;font-size:15px}
+  .back{display:inline-block;margin-bottom:10px;color:#6c5ce7;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="main" style="padding:24px">
+  <a class="back" href="resources.html">← Back to Resources</a>
+  <h1>Add Resource</h1>
+  <p>Share notes, past papers and study material with students.</p>
+
+  <div class="form-card">
+    <form id="resourceForm">
+      <label>Title</label>
+      <input type="text" id="title" placeholder="e.g. DSA Final Term Notes" required>
+
+      <label>Subject</label>
+      <input type="text" id="subject" placeholder="e.g. Data Structures" required>
+
+      <label>Category</label>
+      <select id="category">
+        <option>Notes</option>
+        <option>Past Paper</option>
+        <option>Assignment</option>
+        <option>Book</option>
+        <option>Other</option>
+      </select>
+
+      <label>Description</label>
+      <textarea id="description" rows="4" placeholder="Write a short description"></textarea>
+
+      <label>Link</label>
+      <input type="url" id="link" placeholder="Paste Google Drive link">
+
+      <button type="submit">Add Resource</button>
+    </form>
+  </div>
+</div>
+
+<script>
+document.getElementById("resourceForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  let resources = JSON.parse(localStorage.getItem("resources")) || [];
+  resources.push({
+    title: document.getElementById("title").value,
+    subject: document.getElementById("subject").value,
+    category: document.getElementById("category").value,
+    description: document.getElementById("description").value,
+    link: document.getElementById("link").value
+  });
+  localStorage.setItem("resources", JSON.stringify(resources));
+  alert("Resource added successfully");
+  window.location.href = "/resource";
+});
+</script>
+
+</body>
+</html>

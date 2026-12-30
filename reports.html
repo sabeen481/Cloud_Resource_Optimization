@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Reports - CloudOptimize</title><link rel="stylesheet" href="/static/css/reports.css"></head>
+<body>
+<div class="topbar"><h1>☁️ CloudOptimize</h1><nav><a href="/dashboard">Dashboard</a><a href="/resource">Resources</a><a href="/monitoring">Monitoring</a><a href="/optimization">Optimization</a><a href="/costs">Costs</a><a href="/alerts">Alerts</a><a href="/reports" class="active">Reports</a><a href="/logout">Logout</a></nav></div>
+<div class="main"><h2>Monthly Reports</h2><p class="sub">Monthly cost reports and system summary.</p>
+<div class="box"><h3>Generate Report</h3><div class="grid"><div><label>Select Month</label><select id="reportMonth"><option>January 2026</option><option>February 2026</option><option>March 2026</option><option>April 2026</option><option>May 2026</option><option>June 2026</option></select></div><div><label>Report Type</label><select id="reportType"><option>Cost Report</option><option>Usage Report</option><option>Optimization Report</option></select></div></div><button class="btn-save" onclick="generateReport()">Generate Report</button><button class="btn-download" onclick="downloadReport()">Download Report</button></div>
+<div class="box" id="reportResult"><h3>Report Result</h3><p id="reportText">Select month and click Generate Report to see result here.</p><table><tr><th>Month</th><th>Total Cost</th><th>Saved</th><th>Resources</th></tr><tr><td>June 2026</td><td>$1,240</td><td>$180</td><td>12</td></tr><tr><td>May 2026</td><td>$1,410</td><td>$120</td><td>11</td></tr><tr><td>April 2026</td><td>$1,350</td><td>$95</td><td>10</td></tr></table></div>
+</div>
+<script src="/static/js/reports.js"></script>
+</body>
+</html>
