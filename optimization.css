@@ -1,0 +1,20 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+body { background:#f0f9ff; }
+.topbar { background:#0369a1; padding:16px 30px; display:flex; justify-content:space-between; align-items:center; }
+.topbar h1 { color:#fff; font-size:22px; }
+.topbar nav a { color:#e0f2fe; text-decoration:none; margin-left:16px; font-size:14px; }
+.topbar nav a.active { color:#fff; font-weight:700; border-bottom:2px solid #fff; padding-bottom:3px; }
+.main { max-width:900px; margin:25px auto; padding:0 20px; }
+.main h2 { color:#0c4a6e; }
+.sub { color:#64748b; margin:5px 0 20px; }
+.save-box { background:#0369a1; color:#fff; padding:20px; border-radius:16px; display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+.save-box button { background:#fff; color:#0369a1; border:none; padding:12px 18px; border-radius:10px; font-weight:700; cursor:pointer; }
+.card { background:#fff; padding:20px; border-radius:16px; margin-bottom:14px; border:1px solid #bae6fd; }
+.card-top { display:flex; gap:14px; align-items:flex-start; }
+.icon { font-size:32px; background:#e0f2fe; padding:10px; border-radius:12px; }
+.card-top h3 { color:#0c4a6e; font-size:16px; }
+.card-top p { color:#64748b; font-size:13px; margin-top:4px; }
+.save { margin-left:auto; background:#dcfce7; color:#166534; padding:6px 12px; border-radius:20px; font-size:13px; font-weight:700; white-space:nowrap; }
+.btns { margin-top:14px; display:flex; gap:10px; }
+.btn-apply { background:#0ea5e9; color:#fff; border:none; padding:9px 20px; border-radius:8px; cursor:pointer; font-weight:600; }
+.btn-ignore { background:#e0f2fe; border:none; padding:9px 20px; border-radius:8px; cursor:pointer; }

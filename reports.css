@@ -1,0 +1,19 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+body { background:#f0f9ff; }
+.topbar { background:#0369a1; padding:16px 30px; display:flex; justify-content:space-between; align-items:center; }
+.topbar h1 { color:#fff; font-size:22px; }
+.topbar nav a { color:#e0f2fe; text-decoration:none; margin-left:16px; font-size:14px; }
+.topbar nav a.active { color:#fff; font-weight:700; border-bottom:2px solid #fff; padding-bottom:3px; }
+.main { max-width:900px; margin:25px auto; padding:0 20px; }
+.main h2 { color:#0c4a6e; }
+.sub { color:#64748b; margin:5px 0 20px; }
+.box { background:#fff; padding:22px; border-radius:16px; border:1px solid #bae6fd; margin-bottom:16px; }
+.box h3 { color:#0c4a6e; margin-bottom:16px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+label { font-size:13px; font-weight:600; color:#334155; display:block; margin-bottom:6px; }
+select { width:100%; padding:12px; border:1.5px solid #bae6fd; border-radius:10px; outline:none; }
+.btn-save { margin-top:16px; padding:12px 24px; background:#0ea5e9; color:#fff; border:none; border-radius:10px; font-weight:700; cursor:pointer; }
+.btn-download { margin-top:16px; margin-left:10px; padding:12px 24px; background:#fff; color:#0369a1; border:1.5px solid #0ea5e9; border-radius:10px; font-weight:700; cursor:pointer; }
+table { width:100%; border-collapse:collapse; margin-top:14px; }
+th { text-align:left; padding:10px; background:#0369a1; color:#fff; font-size:13px; }
+td { padding:10px; border-top:1px solid #e0f2fe; font-size:14px; }
